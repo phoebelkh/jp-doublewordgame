@@ -7,14 +7,14 @@
   <style>
     :root {
       --bg-cream: #FFFDF5;
-      --border-ink: #2C1E16;
-      --yellow-card: #FACC15;
+      --ink: #2C1E16;
+      --yellow: #FACC15;
       --yellow-soft: #FEF9C3;
-      --red-card: #DC2626;
+      --red: #DC2626;
       --red-soft: #FEE2E2;
-      --navy-header: #1E293B;
-      --emerald-soft: #D1FAE5;
-      --emerald-ink: #065F46;
+      --navy: #1E293B;
+      --green-soft: #D1FAE5;
+      --green-ink: #065F46;
       --sky-soft: #E0F2FE;
       --sky-ink: #0369A1;
     }
@@ -27,7 +27,7 @@
       background-size: 32px 32px;
       background-position: 0 0, 16px 16px;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "PingFang HK", "Noto Sans TC", sans-serif;
-      color: var(--border-ink);
+      color: var(--ink);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -41,24 +41,24 @@
 
     .board {
       background: #FFFFFF;
-      border: 3px solid var(--border-ink);
-      box-shadow: 0 5px 0 var(--border-ink);
+      border: 3px solid var(--ink);
+      box-shadow: 0 5px 0 var(--ink);
       border-radius: 20px;
     }
 
     .board-sm {
       background: #FFFFFF;
-      border: 3px solid var(--border-ink);
-      box-shadow: 0 4px 0 var(--border-ink);
+      border: 3px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
       border-radius: 16px;
     }
 
     .btn {
-      border: 3px solid var(--border-ink);
-      box-shadow: 0 4px 0 var(--border-ink);
+      border: 3px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
       border-radius: 14px;
       background: #FFFFFF;
-      color: var(--border-ink);
+      color: var(--ink);
       font-family: inherit;
       font-weight: 900;
       cursor: pointer;
@@ -74,72 +74,73 @@
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
-    .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--border-ink); }
+    .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 12px; box-shadow: 0 3px 0 var(--border-ink); }
-    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 10px; box-shadow: 0 2px 0 var(--border-ink); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 12px; box-shadow: 0 3px 0 var(--ink); }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 10px; box-shadow: 0 2px 0 var(--ink); }
 
-    .btn-navy { background: var(--navy-header); color: #FFFFFF; }
-    .btn-yellow { background: var(--yellow-card); color: var(--border-ink); }
-    .btn-red { background: var(--red-card); color: #FFFFFF; }
-    .btn-emerald { background: var(--emerald-soft); color: var(--emerald-ink); }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-yellow { background: var(--yellow); color: var(--ink); }
+    .btn-red { background: var(--red); color: #FFFFFF; }
+    .btn-emerald { background: var(--green-soft); color: var(--green-ink); }
     .btn-rose-soft { background: var(--red-soft); color: #991B1B; }
-    .btn-amber-soft { background: var(--yellow-soft); color: var(--border-ink); }
+    .btn-amber-soft { background: var(--yellow-soft); color: var(--ink); }
     .btn-sky-soft { background: var(--sky-soft); color: var(--sky-ink); }
 
-    /* 頂部三層標題與導覽 */
+    /* 頂部三層緊湊結構 */
     header { padding-top: 10px; padding-bottom: 6px; }
-    .hero-card { background: var(--yellow-card); padding: 10px 12px; display: flex; flex-direction: column; gap: 9px; }
+    .hero-card { background: var(--yellow); padding: 10px 12px; display: flex; flex-direction: column; gap: 9px; }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
     .hero-brand { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
-    .hero-sign-icon { width: 42px; height: 42px; border-radius: 12px; background: #FFFDF7; border: 3px solid var(--border-ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .hero-tag { display: inline-block; background: var(--red-card); color: #FFFFFF; border: 2px solid var(--border-ink); border-radius: 999px; font-size: 10.5px; font-weight: 900; padding: 1px 8px; margin-bottom: 2px; white-space: nowrap; }
-    .hero-title { font-size: 14.5px; font-weight: 900; color: var(--border-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mute-btn { padding: 6px 10px; font-size: 12px; border-radius: 12px; box-shadow: 0 3px 0 var(--border-ink); flex-shrink: 0; }
+    .hero-sign-icon { width: 42px; height: 42px; border-radius: 12px; background: #FFFDF7; border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .hero-tag { display: inline-block; background: var(--red); color: #FFFFFF; border: 2px solid var(--ink); border-radius: 999px; font-size: 10.5px; font-weight: 900; padding: 1px 8px; margin-bottom: 2px; white-space: nowrap; }
+    .hero-title { font-size: 14.5px; font-weight: 900; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mute-btn { padding: 6px 10px; font-size: 12px; border-radius: 12px; box-shadow: 0 3px 0 var(--ink); flex-shrink: 0; }
 
     .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; width: 100%; }
-    .nav-item { padding: 7px 2px; font-size: 11.5px; border-radius: 12px; box-shadow: 0 3px 0 var(--border-ink); width: 100%; min-width: 0; }
+    .nav-item { padding: 7px 2px; font-size: 11.5px; border-radius: 12px; box-shadow: 0 3px 0 var(--ink); width: 100%; min-width: 0; }
 
+    /* 主題膠囊抽屜列（預設全收合） */
     .control-panel { margin-top: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; width: 100%; }
     .pill-strip { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; width: 100%; }
-    .topic-pill { padding: 6px 9px; font-size: 11.5px; border-radius: 999px; box-shadow: 0 3px 0 var(--border-ink); white-space: nowrap; flex-shrink: 0; }
+    .topic-pill { padding: 6px 9px; font-size: 11.5px; border-radius: 999px; box-shadow: 0 3px 0 var(--ink); white-space: nowrap; flex-shrink: 0; }
 
-    .drawer-box { background: var(--bg-cream); border: 2.5px solid var(--border-ink); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .drawer-box { background: var(--bg-cream); border: 2.5px solid var(--ink); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .drawer-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     .drawer-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .drawer-btn { padding: 8px 6px; font-size: 11.5px; border-radius: 12px; box-shadow: 0 3px 0 var(--border-ink); white-space: nowrap; width: 100%; }
+    .drawer-btn { padding: 8px 6px; font-size: 11.5px; border-radius: 12px; box-shadow: 0 3px 0 var(--ink); white-space: nowrap; width: 100%; }
     .drawer-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 2px dashed #CBD5E1; }
     .drawer-sub-title { font-size: 11px; font-weight: 900; color: #475569; }
 
-    /* 主遊戲區 */
+    /* 主內容區 */
     main { flex: 1; padding-top: 4px; padding-bottom: 18px; }
     .stack { display: flex; flex-direction: column; gap: 8px; }
     .hud-strip { padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
     .hud-badges { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; }
-    .badge-navy { background: var(--navy-header); color: #FFFFFF; padding: 4px 10px; border-radius: 10px; }
-    .badge-red { background: var(--red-soft); color: #991B1B; border: 2px solid var(--border-ink); padding: 2px 9px; border-radius: 10px; }
-    .badge-gray { background: #F1F5F9; color: var(--border-ink); border: 2px solid var(--border-ink); padding: 2px 9px; border-radius: 10px; }
-    .badge-green { background: var(--emerald-soft); color: var(--emerald-ink); border: 2px solid var(--border-ink); padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 900; }
+    .badge-navy { background: var(--navy); color: #FFFFFF; padding: 4px 10px; border-radius: 10px; }
+    .badge-red { background: var(--red-soft); color: #991B1B; border: 2px solid var(--ink); padding: 2px 9px; border-radius: 10px; }
+    .badge-gray { background: #F1F5F9; color: var(--ink); border: 2px solid var(--ink); padding: 2px 9px; border-radius: 10px; }
+    .badge-green { background: var(--green-soft); color: var(--green-ink); border: 2px solid var(--ink); padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 900; }
 
     .prompt-board { padding: 11px 14px; text-align: center; }
-    .pill-yellow { display: inline-block; background: var(--yellow-card); border: 2px solid var(--border-ink); border-radius: 999px; padding: 1px 10px; font-size: 11px; font-weight: 900; }
-    .pill-sky { display: inline-block; background: var(--sky-soft); color: var(--sky-ink); border: 2px solid var(--border-ink); border-radius: 999px; padding: 1px 9px; font-size: 10.5px; font-weight: 900; margin-top: 4px; }
-    .prompt-title { font-size: 20px; font-weight: 900; color: var(--border-ink); margin-top: 4px; }
+    .pill-yellow { display: inline-block; background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 10px; font-size: 11px; font-weight: 900; }
+    .pill-sky { display: inline-block; background: var(--sky-soft); color: var(--sky-ink); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 9px; font-size: 10.5px; font-weight: 900; margin-top: 4px; }
+    .prompt-title { font-size: 20px; font-weight: 900; color: var(--ink); margin-top: 4px; }
     .prompt-desc { font-size: 12.5px; font-weight: 700; color: #475569; margin-top: 2px; }
 
-    /* 賽道畫布 */
-    .canvas-shell { position: relative; width: 100%; border: 3px solid var(--border-ink); box-shadow: 0 5px 0 var(--border-ink); border-radius: 22px; overflow: hidden; background: #334155; touch-action: manipulation; }
+    /* 加長賽道畫布 */
+    .canvas-shell { position: relative; width: 100%; border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); border-radius: 22px; overflow: hidden; background: #334155; touch-action: manipulation; }
     .road-canvas-3 { width: 100%; height: 380px; display: block; cursor: pointer; }
     .road-canvas-2 { width: 100%; height: 360px; display: block; cursor: pointer; }
     @media (min-width: 600px) { .road-canvas-3 { height: 440px; } .road-canvas-2 { height: 410px; } }
 
     .overlay-mask { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.78); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 30; }
-    .modal-dialog { background: var(--bg-cream); border: 3px solid var(--border-ink); box-shadow: 0 5px 0 var(--border-ink); border-radius: 22px; padding: 16px; max-width: 370px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 9px; }
+    .modal-dialog { background: var(--bg-cream); border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); border-radius: 22px; padding: 16px; max-width: 370px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 9px; }
     .wrong-dialog { background: var(--red-soft); text-align: left; max-width: 390px; padding: 14px; gap: 8px; }
-    .summary-strip { background: var(--sky-soft); border: 2px solid var(--border-ink); border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 900; color: var(--border-ink); line-height: 1.45; }
+    .summary-strip { background: var(--sky-soft); border: 2px solid var(--ink); border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 900; color: var(--ink); line-height: 1.45; }
     .cta-btn { padding: 12px 18px; font-size: 16.5px; border-radius: 16px; width: 100%; }
 
-    .toast-pop { position: absolute; left: 12px; right: 12px; bottom: 12px; border-radius: 16px; padding: 10px 12px; border: 3px solid var(--border-ink); background: var(--emerald-soft); color: var(--emerald-ink); text-align: center; font-size: 13px; font-weight: 900; box-shadow: 0 4px 10px rgba(0,0,0,0.25); pointer-events: none; z-index: 25; }
+    .toast-pop { position: absolute; left: 12px; right: 12px; bottom: 12px; border-radius: 16px; padding: 10px 12px; border: 3px solid var(--ink); background: var(--green-soft); color: var(--green-ink); text-align: center; font-size: 13px; font-weight: 900; box-shadow: 0 4px 10px rgba(0,0,0,0.25); pointer-events: none; z-index: 25; }
     .toast-pop-top { bottom: auto; top: 12px; }
 
     .sprint-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -148,39 +149,39 @@
     .sprint-hint { font-size: 10px; color: #FDE047; }
     .sprint-term { font-size: 13px; width: 100%; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* 填充與小測 */
+    /* 填充與模擬小測 */
     .panel-pad { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .sentence-frame { background: var(--bg-cream); border: 3px solid var(--border-ink); border-radius: 18px; padding: 14px; }
-    .jp-sentence { font-size: 17.5px; font-weight: 900; color: var(--border-ink); line-height: 1.65; }
+    .sentence-frame { background: var(--bg-cream); border: 3px solid var(--ink); border-radius: 18px; padding: 14px; }
+    .jp-sentence { font-size: 17.5px; font-weight: 900; color: var(--ink); line-height: 1.65; }
     .zh-translation { font-size: 13px; font-weight: 700; color: #475569; margin-top: 8px; padding-top: 8px; border-top: 2px dashed #CBD5E1; }
     .slot-list { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
-    .char-slot { min-width: 40px; height: 46px; padding: 0 8px; border-radius: 14px; border: 3px solid var(--border-ink); background: var(--bg-cream); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
-    .char-slot.filled { background: var(--yellow-card); }
+    .char-slot { min-width: 40px; height: 46px; padding: 0 8px; border-radius: 14px; border: 3px solid var(--ink); background: var(--bg-cream); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
+    .char-slot.filled { background: var(--yellow); }
     .tile-bank { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .tile-piece { padding: 10px 4px; font-size: 17px; border-radius: 14px; }
     .input-bar { display: flex; gap: 8px; }
-    .text-box { flex: 1; border: 3px solid var(--border-ink); border-radius: 14px; padding: 10px 12px; font-size: 15px; font-weight: 900; font-family: inherit; background: var(--bg-cream); color: var(--border-ink); }
-    .feedback-card { border-radius: 18px; padding: 14px; border: 3px solid var(--border-ink); display: flex; flex-direction: column; gap: 8px; }
+    .text-box { flex: 1; border: 3px solid var(--ink); border-radius: 14px; padding: 10px 12px; font-size: 15px; font-weight: 900; font-family: inherit; background: var(--bg-cream); color: var(--ink); }
+    .feedback-card { border-radius: 18px; padding: 14px; border: 3px solid var(--ink); display: flex; flex-direction: column; gap: 8px; }
 
-    .progress-rail { width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; border: 2px solid var(--border-ink); overflow: hidden; }
-    .progress-bar { height: 100%; background: var(--yellow-card); transition: width 0.2s ease; }
+    .progress-rail { width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; border: 2px solid var(--ink); overflow: hidden; }
+    .progress-bar { height: 100%; background: var(--yellow); transition: width 0.2s ease; }
     .quiz-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
     @media (min-width: 520px) { .quiz-grid { grid-template-columns: repeat(2, 1fr); } }
     .quiz-choice { padding: 12px 10px; border-radius: 16px; justify-content: flex-start; gap: 10px; text-align: left; }
-    .choice-tag { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border-ink); background: #F1F5F9; color: var(--border-ink); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .quiz-choice.btn-navy .choice-tag { background: var(--yellow-card); color: var(--border-ink); }
+    .choice-tag { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--ink); background: #F1F5F9; color: var(--ink); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .quiz-choice.btn-navy .choice-tag { background: var(--yellow); color: var(--ink); }
 
-    /* 圖鑑與日系路牌公仔例句動畫 */
+    /* 圖鑑與日系安全路牌公仔動畫 */
     .deck-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 600px) { .deck-grid { grid-template-columns: repeat(2, 1fr); } }
     .flip-card { height: 292px; perspective: 1100px; cursor: pointer; touch-action: manipulation; }
     .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1); transform-style: preserve-3d; }
     .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 3px solid var(--border-ink); box-shadow: 0 5px 0 var(--border-ink); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
     .face-pos { background: #FFFDF0; }
     .face-neg { background: #FFF5F5; }
     .face-back { transform: rotateY(180deg); background: #FFFFFF; padding: 12px; }
-    .anim-box { width: 100%; height: 114px; border-radius: 14px; border: 2.5px solid var(--border-ink); overflow: hidden; position: relative; background: #FFFDF7; display: flex; align-items: center; justify-content: center; }
+    .anim-box { width: 100%; height: 114px; border-radius: 14px; border: 2.5px solid var(--ink); overflow: hidden; position: relative; background: #FFFDF7; display: flex; align-items: center; justify-content: center; }
 
     @keyframes scBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
     @keyframes scWave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
@@ -202,13 +203,13 @@
     .fx-dash { animation: scDash 0.75s ease-in-out infinite; transform-origin: center; }
     .fx-bow { animation: scBow 1.4s ease-in-out infinite; transform-origin: 45% 75%; }
 
-    .wrong-art-wrap { width: 82px; height: 82px; flex-shrink: 0; background: #FFFDF7; border: 2.5px solid var(--border-ink); border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .wrong-art-wrap { width: 82px; height: 82px; flex-shrink: 0; background: #FFFDF7; border: 2.5px solid var(--ink); border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 
     /* 彈窗 */
     .fixed-modal { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.68); display: flex; align-items: center; justify-content: center; padding: 14px; }
-    .fixed-sheet { background: var(--bg-cream); border: 3px solid var(--border-ink); box-shadow: 0 6px 0 var(--border-ink); border-radius: 22px; padding: 16px; max-width: 440px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; gap: 10px; }
+    .fixed-sheet { background: var(--bg-cream); border: 3px solid var(--ink); box-shadow: 0 6px 0 var(--ink); border-radius: 22px; padding: 16px; max-width: 440px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; gap: 10px; }
     .sheet-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
-    .mute-banner { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 70; background: var(--navy-header); color: #FFFFFF; border: 3px solid var(--border-ink); border-radius: 16px; padding: 8px 16px; font-size: 12.5px; font-weight: 900; white-space: nowrap; pointer-events: none; }
+    .mute-banner { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 70; background: var(--navy); color: #FFFFFF; border: 3px solid var(--ink); border-radius: 16px; padding: 8px 16px; font-size: 12.5px; font-weight: 900; white-space: nowrap; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -254,7 +255,7 @@
     <!-- ==================== 主題膠囊抽屜列（預設全收合） ==================== -->
     <div id="topControlPanel" class="board-sm control-panel">
       <div class="pill-strip">
-        <button type="button" id="pill-content" data-act="toggleDrawer" data-val="content" class="btn topic-pill">📚 疊字(38) ▾</button>
+        <button type="button" id="pill-content" data-act="toggleDrawer" data-val="content" class="btn topic-pill">📚 疊字+文法(85) ▾</button>
         <button type="button" id="pill-vocabmode" data-act="toggleDrawer" data-val="vocabmode" class="btn topic-pill btn-sky-soft hidden">📖 單詞考法 ▾</button>
         <button type="button" id="pill-lesson" data-act="toggleDrawer" data-val="lesson" class="btn topic-pill">🏫 全部課數 ▾</button>
         <button type="button" id="pill-practice" data-act="toggleDrawer" data-val="practice" class="btn topic-pill">🎯 無限・全部・10題 ▾</button>
@@ -267,7 +268,7 @@
         <div class="drawer-sub-title">📚 自由複選學習內容（可單選或多項混合）：</div>
         <div class="drawer-grid-2">
           <button type="button" id="cat-ono" data-act="toggleCat" data-val="ono" class="btn drawer-btn btn-navy">✓ 🀄 疊字 (38)</button>
-          <button type="button" id="cat-gram" data-act="toggleCat" data-val="gram" class="btn drawer-btn">📐 文法 (47)</button>
+          <button type="button" id="cat-gram" data-act="toggleCat" data-val="gram" class="btn drawer-btn btn-navy">✓ 📐 文法 (47)</button>
           <button type="button" id="cat-vocab" data-act="toggleCat" data-val="vocab" class="btn drawer-btn">📖 單詞 (42)</button>
           <button type="button" id="cat-all" data-act="selectAllCats" class="btn drawer-btn btn-amber-soft">🌈 全選三類 (127)</button>
         </div>
@@ -296,7 +297,7 @@
       <div id="drawer-lesson" class="drawer-box hidden">
         <div class="drawer-sub-title">🏫 自由複選課數範圍（可單選或多課混合）：</div>
         <div class="drawer-grid-4">
-          <button type="button" id="lesson-all" data-act="selectAllLessons" class="btn drawer-btn btn-yellow">✓ 🌐 全部</button>
+          <button type="button" id="lesson-all" data-act="selectAllLessons" class="btn drawer-btn btn-navy">✓ 🌐 全部</button>
           <button type="button" id="lesson-8" data-act="toggleLesson" data-val="8" class="btn drawer-btn btn-yellow">✓ L8</button>
           <button type="button" id="lesson-9" data-act="toggleLesson" data-val="9" class="btn drawer-btn btn-yellow">✓ L9</button>
           <button type="button" id="lesson-10" data-act="toggleLesson" data-val="10" class="btn drawer-btn btn-yellow">✓ L10</button>
@@ -317,7 +318,7 @@
         <button type="button" id="lifeBtn" data-act="life" class="btn drawer-btn btn-emerald">♾️ 無限生命（練習）</button>
         <div class="drawer-sub-title">🎯 出題範圍：</div>
         <div class="drawer-grid-2">
-          <button type="button" id="poolAllBtn" data-act="poolmode" data-val="all" class="btn drawer-btn btn-navy" style="grid-column: 1 / -1;">📚 全部題庫 (38)</button>
+          <button type="button" id="poolAllBtn" data-act="poolmode" data-val="all" class="btn drawer-btn btn-navy" style="grid-column: 1 / -1;">📚 全部題庫 (85)</button>
           <button type="button" id="poolWrongBtn" data-act="poolmode" data-val="wrong" class="btn drawer-btn btn-rose-soft">🎯 只練錯題 (0)</button>
           <button type="button" id="poolFavBtn" data-act="poolmode" data-val="fav" class="btn drawer-btn btn-amber-soft">⭐ 只練收藏 (0)</button>
         </div>
@@ -376,7 +377,7 @@
               <p style="font-size: 12.5px; font-weight: 700; color: #475569;">
                 睇清楚題目（情境或漢字／平假名對譯），點擊路牌車道或按 ①②③ 掣極速衝刺！
               </p>
-              <div id="d3StartInfo" class="summary-strip">🀄 疊字 (L8-14) ｜ ♾️ 無限生命 ｜ 📊 本局 10 題</div>
+              <div id="d3StartInfo" class="summary-strip">📚 疊字+文法 (L8-14) ｜ ♾️ 無限生命 ｜ 📊 本局 10 題</div>
               <button type="button" data-act="start" class="btn btn-yellow cta-btn">🚀 開始遊戲</button>
             </div>
           </div>
@@ -415,7 +416,7 @@
                 <div style="color: #475569; padding-top: 4px; border-top: 1px solid #E2E8F0;" id="d3WrongExample"></div>
               </div>
               <button type="button" id="d3NextBtn" data-act="next" class="btn btn-navy" style="padding: 11px; font-size: 14px; width: 100%;">
-                ➡️ 繼續下一題
+                繼續前進 ▶
               </button>
             </div>
           </div>
@@ -463,13 +464,13 @@
       </div>
 
       <div id="fillPlayArea" class="board panel-pad">
-        <div id="fillStartMask" style="background: var(--bg-cream); border: 3px solid var(--border-ink); border-radius: 18px; padding: 20px 16px; text-align: center; display: flex; flex-direction: column; gap: 10px;">
+        <div id="fillStartMask" style="background: var(--bg-cream); border: 3px solid var(--ink); border-radius: 18px; padding: 20px 16px; text-align: center; display: flex; flex-direction: column; gap: 10px;">
           <div><span class="pill-yellow">✏️ 句子填充與平假名拼字站</span></div>
           <h2 style="font-size: 19px; font-weight: 900;">準備好挑戰拼字填充未？</h2>
           <p style="font-size: 12.5px; font-weight: 700; color: #475569;">
             支援例句填空，遇到單詞時更可根據「單詞考法」拼出純平假名讀音或對應漢字！
           </p>
-          <div id="fillStartInfo" class="summary-strip">🀄 疊字 (L8-14) ｜ 📊 本局 10 題</div>
+          <div id="fillStartInfo" class="summary-strip">📚 疊字+文法 (L8-14) ｜ 📊 本局 10 題</div>
           <button type="button" data-act="start" class="btn btn-yellow cta-btn">🚀 開始遊戲</button>
         </div>
 
@@ -537,7 +538,7 @@
           <div style="font-size: 11px; font-weight: 900; color: #64748B;">左線黃牌：正面／順接／積極 ｜ 右線紅牌：負面／逆接／緊張</div>
           <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px;">
             <span id="d2TermMain" style="font-size: 22px; font-weight: 900;">準備出發！</span>
-            <button type="button" id="d2SpeakBtn" data-act="speak" data-val="" class="btn" style="width: 34px; height: 34px; border-radius: 50%; background: var(--yellow-card); font-size: 14px;" aria-label="播放發音">🔈</button>
+            <button type="button" id="d2SpeakBtn" data-act="speak" data-val="" class="btn" style="width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); font-size: 14px;" aria-label="播放發音">🔈</button>
             <button type="button" id="d2FavBtn" data-act="toggle-fav" data-id="" class="btn btn-xs hidden">☆ 收藏</button>
           </div>
           <div id="d2TermSub" class="prompt-desc">撳下面「🚀 開始遊戲」開始分流挑戰</div>
@@ -553,7 +554,7 @@
               <p style="font-size: 12.5px; font-weight: 700; color: #475569;">
                 正面／順接／積極詞語駛入左線黃牌；負面／逆接／緊張詞語駛入右線紅牌！
               </p>
-              <div id="d2StartInfo" class="summary-strip">🀄 疊字 (L8-14) ｜ ♾️ 無限生命 ｜ 📊 本局 10 題</div>
+              <div id="d2StartInfo" class="summary-strip">📚 疊字+文法 (L8-14) ｜ ♾️ 無限生命 ｜ 📊 本局 10 題</div>
               <button type="button" data-act="start" class="btn btn-yellow cta-btn">🚀 開始遊戲</button>
             </div>
           </div>
@@ -586,7 +587,7 @@
                 <div style="color: #475569; padding-top: 4px; border-top: 1px solid #E2E8F0;" id="d2WrongContext"></div>
               </div>
               <button type="button" id="d2NextBtn" data-act="next" class="btn btn-navy" style="padding: 11px; font-size: 14px; width: 100%;">
-                ➡️ 繼續下一題
+                繼續前進 ▶
               </button>
             </div>
           </div>
@@ -624,19 +625,19 @@
           <span class="badge-gray">第 <span id="quizProg">0</span>/<span id="quizTotal">10</span> 題</span>
           <span class="badge-green">已答：<span id="quizDoneCount">0</span> 題</span>
         </div>
-        <span style="font-size: 11px; font-weight: 900; color: #92400E; background: #FEF3C7; border: 2px solid var(--border-ink); padding: 2px 8px; border-radius: 10px;">
+        <span style="font-size: 11px; font-weight: 900; color: #92400E; background: #FEF3C7; border: 2px solid var(--ink); padding: 2px 8px; border-radius: 10px;">
           🔒 交卷後統一公佈答案
         </span>
       </div>
 
       <div id="quizPlayArea" class="board panel-pad">
-        <div id="quizStartMask" style="background: var(--bg-cream); border: 3px solid var(--border-ink); border-radius: 18px; padding: 20px 16px; text-align: center; display: flex; flex-direction: column; gap: 10px;">
+        <div id="quizStartMask" style="background: var(--bg-cream); border: 3px solid var(--ink); border-radius: 18px; padding: 20px 16px; text-align: center; display: flex; flex-direction: column; gap: 10px;">
           <div><span class="pill-yellow">📝 模擬小測（提示預設隱藏）</span></div>
           <h2 style="font-size: 19px; font-weight: 900;">準備好進行正式小測未？</h2>
           <p style="font-size: 12.5px; font-weight: 700; color: #475569;">
             支援漢字⇄純平假名對譯、情境配對及例句填充！所有提示預設隱藏，交卷後統一公佈成績單。
           </p>
-          <div id="quizStartInfo" class="summary-strip">🀄 疊字 (L8-14) ｜ 📊 本局 10 題</div>
+          <div id="quizStartInfo" class="summary-strip">📚 疊字+文法 (L8-14) ｜ 📊 本局 10 題</div>
           <button type="button" data-act="start" class="btn btn-yellow cta-btn">🚀 開始小測</button>
         </div>
 
@@ -668,11 +669,11 @@
           <div id="quizResStars" style="font-size: 36px;">⭐⭐⭐</div>
           <h2 style="font-size: 20px; font-weight: 900;">📝 模擬小測成績單</h2>
           <div style="display: flex; justify-content: center; gap: 12px;">
-            <div style="background: var(--bg-cream); border: 3px solid var(--border-ink); border-radius: 16px; padding: 8px 18px;">
+            <div style="background: var(--bg-cream); border: 3px solid var(--ink); border-radius: 16px; padding: 8px 18px;">
               <div style="font-size: 11px; font-weight: 900; color: #64748B;">總得分</div>
               <div id="quizResScore" style="font-size: 22px; font-weight: 900;">0 / 10</div>
             </div>
-            <div style="background: var(--bg-cream); border: 3px solid var(--border-ink); border-radius: 16px; padding: 8px 18px;">
+            <div style="background: var(--bg-cream); border: 3px solid var(--ink); border-radius: 16px; padding: 8px 18px;">
               <div style="font-size: 11px; font-weight: 900; color: #64748B;">正確率</div>
               <div id="quizResRate" style="font-size: 22px; font-weight: 900; color: #065F46;">0%</div>
             </div>
@@ -693,24 +694,26 @@
       </div>
     </section>
 
-    <!-- ==================== 模式 5：動畫情境圖鑑 ==================== -->
+    <!-- ==================== 模式 5：動畫情境圖鑑（無頂部黃框，每頁 8 張＋下一頁＋羅馬字搜尋） ==================== -->
     <section id="sec-deck" class="stack hidden">
       <div class="board panel-pad" style="padding: 12px;">
         <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
-          <button type="button" id="deckTone-all" data-act="decktone" data-val="all" class="btn btn-xs btn-navy">全部語氣</button>
+          <button type="button" id="deckTone-all" data-act="decktone" data-val="all" class="btn btn-xs btn-navy">全部</button>
           <button type="button" id="deckTone-pos" data-act="decktone" data-val="pos" class="btn btn-xs btn-amber-soft">🟡 黃牌・正面/順接</button>
           <button type="button" id="deckTone-neg" data-act="decktone" data-val="neg" class="btn btn-xs btn-rose-soft">🔴 紅牌・負面/逆接</button>
           <button type="button" id="deckFavFilterBtn" data-act="deckfav" class="btn btn-xs">⭐ 只看已收藏 (<span id="deckFavCount">0</span>)</button>
         </div>
         <div style="display: flex; gap: 6px;">
-          <input type="text" id="deckSearchInput" class="text-box" style="padding: 7px 11px; font-size: 13px;" placeholder="🔍 搜尋漢字、平假名讀音、公式或中文意思...">
+          <input type="text" id="deckSearchInput" class="text-box" style="padding: 7px 11px; font-size: 13px;" placeholder="🔍 搜尋漢字、假名、羅馬字 (如 gakkari) 或中文...">
           <button type="button" data-act="clearsearch" class="btn btn-xs">清除</button>
-        </div>
-        <div style="font-size: 11.5px; color: var(--border-ink); font-weight: 900; background: var(--yellow-soft); border: 2px solid var(--border-ink); border-radius: 12px; padding: 6px 10px;">
-          🎬 點擊任何字卡反轉，即刻播放「對應例句專屬動畫」＋漢字平假名對照與例句朗讀！（目前顯示 <span id="deckCountLabel">38</span> 項）
         </div>
       </div>
       <div id="deckGrid" class="deck-grid"></div>
+      <div id="deckPager" class="board-sm" style="padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+        <button type="button" id="deckPrevBtn" data-act="deckprev" class="btn btn-sm">◀ 上一頁</button>
+        <span id="deckPageInfo" style="font-size: 12px; font-weight: 900; color: #2C1E16; text-align: center;">第 1 / 1 頁（共 0 項）</span>
+        <button type="button" id="deckNextBtn" data-act="decknext" class="btn btn-sm btn-yellow">下一頁 ▶</button>
+      </div>
     </section>
 
   </main>
@@ -723,10 +726,10 @@
         <button type="button" data-act="closebook" class="btn btn-xs">✖️</button>
       </div>
       <div id="modalMistakeList" class="sheet-list"></div>
-      <div style="background: var(--yellow-soft); border: 2px solid var(--border-ink); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12px;">
+      <div style="background: var(--yellow-soft); border: 2px solid var(--ink); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12px;">
         <div style="font-weight: 900;">💾 學習進度備份碼（同步包含錯題＋收藏紀錄）</div>
         <div style="display: flex; gap: 6px;">
-          <input type="text" id="backupInput" placeholder="按匯出產生或貼上備份碼" style="flex: 1; border: 2px solid var(--border-ink); border-radius: 10px; padding: 5px 8px; font-size: 12px; font-weight: 700; background: #FFFFFF;">
+          <input type="text" id="backupInput" placeholder="按匯出產生或貼上備份碼" style="flex: 1; border: 2px solid var(--ink); border-radius: 10px; padding: 5px 8px; font-size: 12px; font-weight: 700; background: #FFFFFF;">
           <button type="button" data-act="exportcode" class="btn btn-xs">匯出</button>
           <button type="button" data-act="importcode" class="btn btn-xs btn-emerald">匯入</button>
         </div>
@@ -734,7 +737,7 @@
       </div>
       <div style="display: flex; gap: 8px; padding-top: 6px; border-top: 2px solid #E2E8F0;">
         <button type="button" data-act="clearmistakes" class="btn btn-xs btn-rose-soft" style="padding: 9px 12px;">🗑️ 清空錯題</button>
-        <button type="button" data-act="retrywrong" class="btn btn-xs btn-yellow" style="flex: 1; padding: 9px 12px;">🎯 立即只練呢批錯題！</button>
+        <button type="button" data-act="retrywrong" class="btn btn-xs btn-yellow" style="flex: 1; padding: 9px 12px;">🎯 練習此清單</button>
       </div>
     </div>
   </div>
@@ -749,7 +752,7 @@
       <div id="modalFavList" class="sheet-list"></div>
       <div style="display: flex; gap: 8px; padding-top: 6px; border-top: 2px solid #E2E8F0;">
         <button type="button" data-act="clearfavs" class="btn btn-xs btn-rose-soft" style="padding: 9px 12px;">🗑️ 清空收藏</button>
-        <button type="button" data-act="retryfav" class="btn btn-xs btn-yellow" style="flex: 1; padding: 9px 12px;">🚀 立即練習收藏題！</button>
+        <button type="button" data-act="retryfav" class="btn btn-xs btn-yellow" style="flex: 1; padding: 9px 12px;">⭐ 練習此清單</button>
       </div>
     </div>
   </div>
@@ -760,7 +763,7 @@
     (function () {
       'use strict';
 
-      // ==================== 1. 安全記憶體備援（相容 iOS WebView 沙盒） ====================
+      // ==================== 1. 安全記憶體備援 ====================
       var memStore = {};
       var SafeStore = {
         get: function (k) {
@@ -775,56 +778,55 @@
         }
       };
 
-      // ==================== 2. 完整 127 項題庫（每項皆附專屬例句三元場景 [pose, prop, fx]） ====================
-      // 格式：[id, cat, lesson, jp, kana, tone, zh, form, context, exJp, exZh, sceneCode]
+      // ==================== 2. 完整 127 項題庫 ====================
       var RAW_DB = [
-        // --- 疊字 38 項 ---
-        [1, 'ono', 8, 'わくわく', 'わくわく', 'pos', '興奮雀躍、滿心期待', '擬態語（情緒）', '明天要去旅行期待得睡不著', '明日の旅行が楽しみで（　　）している。', '因為很期待明天的旅行，興奮得心情雀躍。', 'cheer|suitcase|sparkle'],
-        [2, 'ono', 8, 'うきうき', 'うきうき', 'pos', '興高采烈、心情輕快', '擬態語（情緒）', '發薪水後心情愉快地去逛街', '給料日なので（　　）しながら買い物に行く。', '因為發薪日，心情興高采烈地去買東西。', 'cheer|shopbag|heart'],
-        [3, 'ono', 8, 'のんびり', 'のんびり', 'pos', '悠閒自在、放鬆慢慢來', '擬態語（狀態）', '週末在家泡咖啡悠閒度過', '週末は家で（　　）過ごしたい。', '週末想在家裡悠閒自在度過。', 'relax|coffee|steam'],
-        [4, 'ono', 8, 'すっきり', 'すっきり', 'pos', '神清氣爽、暢快整潔', '擬態語（感覺）', '洗完澡後心情變得神清氣爽', 'シャワーを浴びて気分が（　　）した。', '洗了個澡，心情變得神清氣爽。', 'smile|shower|sparkle'],
-        [5, 'ono', 8, 'ぴったり', 'ぴったり', 'pos', '剛剛好、完全吻合', '擬態語（狀態）', '這雙鞋子跟腳型完全合適', 'この靴は私の足に（　　）だ。', '這雙鞋子跟我的腳型完全合適。', 'smile|shoes|sparkle'],
+        // --- 38 個疊字 (ono) ---
+        [1, 'ono', 8, 'ぎっしり', 'ぎっしり', 'pos', '塞得滿滿的、密密麻麻', '擬態語（密度）', '記事本裡密密麻麻排滿行程', 'スケジュール帳に予定が（　　）詰まっている。', '記事本裡密密麻麻排滿了行程。', 'study|calendar|sparkle'],
+        [2, 'ono', 8, 'ぴったり', 'ぴったり', 'pos', '剛剛好、完全吻合', '擬態語（狀態）', '這雙鞋子跟腳型完全合適', 'この靴は私の足に（　　）だ。', '這雙鞋子跟我的腳型完全合適。', 'smile|shoes|sparkle'],
+        [3, 'ono', 8, 'すっかり', 'すっかり', 'pos', '完全地、徹底地', '擬態語（程度）', '感冒已經完全康復了', '風邪はもう（　　）良くなった。', '感冒已經完全康復了。', 'cheer|hearticon|sparkle'],
+        [4, 'ono', 8, 'ぐっすり', 'ぐっすり', 'pos', '熟睡、睡得很香甜', '擬態語（睡眠）', '因為太累昨晚睡得非常香甜', '疲れていたので、昨夜は（　　）眠れた。', '因為太累了，昨晚睡得非常香甜。', 'sleepy|desk|zzz'],
+        [5, 'ono', 8, 'ばったり', 'ばったり', 'pos', '偶然碰見、不期而遇', '擬態語（相遇）', '在車站前偶然碰見了大學同學', '駅前で大学の友達に（　　）会った。', '在車站前偶然碰見了大學同學。', 'girl_smile|train|sparkle'],
 
-        [6, 'ono', 9, 'てきぱき', 'てきぱき', 'pos', '俐落迅速、做事有條理', '擬態語（動作）', '前輩俐落迅速地把工作處理好', '先輩はいつも仕事を（　　）と片付ける。', '前輩總是俐落迅速地把工作處理好。', 'run|broom|sparkle'],
-        [7, 'ono', 9, 'こつこつ', 'こつこつ', 'pos', '腳踏實地、一點一滴努力', '擬態語（動作）', '每天腳踏實地一點一滴學習日文', '毎日（　　）と日本語を勉強している。', '每天腳踏實地一點一滴地學習日文。', 'study|desk|sparkle'],
-        [8, 'ono', 9, 'しっかり', 'しっかり', 'pos', '紮實牢固、振作認真', '擬態語（狀態）', '考試前好好紮實地溫習', 'テストの前に（　　）復習しましょう。', '考試前好好紮實地溫習吧。', 'study|exam100|sparkle'],
-        [9, 'ono', 9, 'すらすら', 'すらすら', 'pos', '流利順暢、毫不卡頓', '擬態語（動作）', '她能夠非常流利地說日文', '彼女は日本語を（　　）話すことができる。', '她能夠非常流利地說日文。', 'girl_smile|speech|sparkle'],
-        [10, 'ono', 9, 'ぐんぐん', 'ぐんぐん', 'pos', '迅速地、勢頭猛烈地成長', '擬態語（變化）', '持續練習後實力迅速提升', '練習を続けたら、実力が（　　）伸びた。', '持續練習後，實力迅速地提升了。', 'cheer|chartup|sparkle'],
+        [6, 'ono', 9, 'うっかり', 'うっかり', 'neg', '一不小心、疏忽大意', '擬態語（失誤）', '一不小心忘記了約定的時間', '（　　）約束の時間を忘れてしまった。', '一不小心忘記了約定的時間。', 'panic|clock|sweat'],
+        [7, 'ono', 9, 'しっかり', 'しっかり', 'pos', '紮實牢固、振作認真', '擬態語（態度）', '考試前好好紮實地溫習', 'テストの前に（　　）復習しましょう。', '考試前好好紮實地溫習吧。', 'study|exam100|sparkle'],
+        [8, 'ono', 9, 'ゆっくり', 'ゆっくり', 'pos', '慢慢地、悠閒舒適地', '擬態語（速度）', '週末請在家裡好好休息放鬆', '週末は家で（　　）休んでください。', '週末請在家裡好好休息放鬆。', 'relax|coffee|steam'],
+        [9, 'ono', 9, 'ぼんやり', 'ぼんやり', 'neg', '發呆恍神／輪廓模糊', '擬態語（狀態）', '因為很睏腦袋昏昏沉沉在發呆', '眠くて頭が（　　）している。', '因為很睏，腦袋昏昏沉沉在發呆。', 'sleepy|desk|zzz'],
+        [10, 'ono', 9, 'ざっと', 'ざっと', 'pos', '粗略地、大略瀏覽一遍', '擬態語（程度）', '開會前先大略瀏覽過一遍資料', '会議の前に資料に（　　）目を通した。', '開會前先大略瀏覽過一遍資料。', 'study|book|sparkle'],
 
-        [11, 'ono', 10, 'きらきら', 'きらきら', 'pos', '閃閃發光、亮晶晶', '擬態語（視覺）', '夜空中的星星正在閃閃發亮', '夜空の星が（　　）輝いている。', '夜空中的星星正在閃閃發亮。', 'smile|stars|sparkle'],
-        [12, 'ono', 10, 'ぴかぴか', 'ぴかぴか', 'pos', '嶄新發亮、擦得光亮', '擬態語（視覺）', '把鞋子擦得亮晶晶的', '靴を磨いて（　　）にした。', '把鞋子擦得亮晶晶的。', 'smile|shoes|sparkle'],
-        [13, 'ono', 10, 'ふわふわ', 'ふわふわ', 'pos', '鬆軟輕飄飄', '擬態語（觸覺）', '剛出爐的麵包鬆鬆軟軟', 'このパンは焼きたてで（　　）だ。', '這個麵包剛出爐，鬆鬆軟軟的。', 'smile|bread|steam'],
-        [14, 'ono', 10, 'もちもち', 'もちもち', 'pos', '煙韌彈牙、有嚼勁', '擬態語（口感）', '這碗烏冬麵口感煙韌彈牙', 'このうどんは（　　）していて美味しい。', '這碗烏冬麵口感煙韌彈牙很好吃。', 'eat|noodle|steam'],
-        [15, 'ono', 10, 'さくさく', 'さくさく', 'pos', '酥脆爽口／做事順暢', '擬態語（口感）', '剛炸好的天婦羅口感酥脆', '揚げたての天ぷらは（　　）している。', '剛炸好的天婦羅口感酥脆。', 'eat|tempura|sparkle'],
+        [11, 'ono', 10, 'そっと', 'そっと', 'pos', '輕輕地、悄悄地不驚動', '擬態語（動作）', '為了不吵醒寶寶輕輕地關上門', '赤ちゃんを起こさないように（　　）ドアを閉めた。', '為了不吵醒寶寶，輕輕地關上了門。', 'sneak|door|heart'],
+        [12, 'ono', 10, 'じっと', 'じっと', 'pos', '一動不動地、專注凝視', '擬態語（靜止）', '小貓一動不動地盯著魚看', '猫が魚を（　　）見つめている。', '小貓一動不動地盯著魚看。', 'think|stars|question'],
+        [13, 'ono', 10, 'ほっと', 'ほっと', 'pos', '鬆一口氣、放心下來', '擬態語（情緒）', '聽到合格的消息終於鬆了一口氣', '合格の知らせを聞いて（　　）した。', '聽到合格的消息，終於鬆了一口氣。', 'cheer|exam100|heart'],
+        [14, 'ono', 10, 'どきっと', 'どきっと', 'neg', '嚇一跳、心頭猛然一震', '擬態語（驚訝）', '突然被叫到名字嚇了一跳', '急に名前を呼ばれて（　　）した。', '突然被叫到名字，嚇了一跳。', 'panic|megaphone|bolt'],
+        [15, 'ono', 10, 'わくわく', 'わくわく', 'pos', '興奮雀躍、滿心期待', '擬態語（期待）', '明天要去旅行期待得心情雀躍', '明日の旅行が楽しみで（　　）している。', '因為很期待明天的旅行，興奮得心情雀躍。', 'cheer|suitcase|sparkle'],
 
-        [16, 'ono', 11, 'にこにこ', 'にこにこ', 'pos', '笑咪咪、面帶微笑', '擬態語（表情）', '寶寶正笑咪咪地笑著', '赤ちゃんが（　　）笑っている。', '寶寶正笑咪咪地笑著。', 'girl_smile|baby|heart'],
-        [17, 'ono', 11, 'ぺらぺら', 'ぺらぺら', 'pos', '外語流利／紙張薄', '擬態語（語言）', '他英語和日語都非常流利', '彼は英語も日本語も（　　）だ。', '他英語和日語都非常流利。', 'cheer|globe|speech'],
-        [18, 'ono', 11, 'ばっちり', 'ばっちり', 'pos', '完美無缺、萬無一失', '擬態語（狀態）', '明天會議的準備已經萬無一失', '明日の会議の準備は（　　）です。', '明天會議的準備已經萬無一失了。', 'cheer|briefcase|sparkle'],
-        [19, 'ono', 11, 'あっさり', 'あっさり', 'pos', '清淡爽口／乾脆利落', '擬態語（味覺）', '這個湯的味道很清淡爽口', 'このスープは（　　）した味だ。', '這個湯的味道很清淡爽口。', 'eat|soup|steam'],
-        [20, 'ono', 11, 'たっぷり', 'たっぷり', 'pos', '充足豐盛、滿滿地', '擬態語（分量）', '煮了一鍋放滿充足蔬菜的湯', '野菜が（　　）入ったスープを作った。', '煮了一鍋放滿充足蔬菜的湯。', 'eat|veggiepot|steam'],
+        [16, 'ono', 11, 'いらいら', 'いらいら', 'neg', '心煩氣躁、焦躁不耐煩', '擬態語（情緒）', '巴士遲遲不來令人心煩氣躁', 'バスがなかなか来なくて（　　）する。', '巴士遲遲不來，令人心煩氣躁。', 'angry|busstop|sweat'],
+        [17, 'ono', 11, 'うろうろ', 'うろうろ', 'neg', '徘徊打轉、不知所措地走來走去', '擬態語（動作）', '迷了路在車站前面徘徊打轉', '道に迷って駅の前を（　　）した。', '迷了路，在車站前面徘徊打轉。', 'think|map|question'],
+        [18, 'ono', 11, 'ぶらぶら', 'ぶらぶら', 'pos', '悠閒散步閒逛／搖晃', '擬態語（散步）', '星期日在公園附近悠閒地散步閒逛', '日曜日に公園のあたりを（　　）散歩した。', '星期日在公園附近悠閒地散步閒逛。', 'walk|shopbag|heart'],
+        [19, 'ono', 11, 'ぺらぺら', 'ぺらぺら', 'pos', '外語流利／紙張薄', '擬態語（語言）', '他英語和日語都非常流利', '彼は英語も日本語も（　　）だ。', '他英語和日語都非常流利。', 'cheer|globe|speech'],
+        [20, 'ono', 11, 'べらべら', 'べらべら', 'neg', '喋喋不休、多嘴亂說', '擬態語（言語）', '他把秘密喋喋不休地全都說出來了', '彼は秘密を（　　）と話してしまった。', '他把秘密喋喋不休地全都說出來了。', 'angry|megaphone|bolt'],
 
-        [21, 'ono', 12, 'どきどき', 'どきどき', 'neg', '心跳加速、緊張不安', '擬態語（心跳）', '演講之前心臟總是撲通撲通跳', 'スピーチの前はいつも心臓が（　　）する。', '演講之前心臟總是撲通撲通跳。', 'panic|mic|heart'],
-        [22, 'ono', 12, 'いらいら', 'いらいら', 'neg', '心煩氣躁、焦躁不耐煩', '擬態語（情緒）', '巴士遲遲不來令人心煩氣躁', 'バスがなかなか来なくて（　　）する。', '巴士遲遲不來，令人心煩氣躁。', 'angry|busstop|sweat'],
-        [23, 'ono', 12, 'がっかり', 'がっかり', 'neg', '失望沮喪、垂頭喪氣', '擬態語（情緒）', '輸了比賽感到很失望沮喪', '試合に負けて（　　）した。', '輸了比賽感到很失望沮喪。', 'sad|trophy|sweat'],
-        [24, 'ono', 12, 'ぐったり', 'ぐったり', 'neg', '筋疲力盡、累癱軟弱', '擬態語（體力）', '走了一整天路累得筋疲力盡', '一日中歩いて（　　）疲れた。', '走了一整天路，累得筋疲力盡。', 'tired|shoes|sweat'],
-        [25, 'ono', 12, 'うっかり', 'うっかり', 'neg', '一不小心、疏忽大意', '擬態語（失誤）', '一不小心忘記了約定的時間', '（　　）約束の時間を忘れてしまった。', '一不小心忘記了約定的時間。', 'panic|clock|sweat'],
+        [21, 'ono', 12, 'すらすら', 'すらすら', 'pos', '流利順暢、毫不卡頓', '擬態語（動作）', '她能夠非常流利順暢地說日文', '彼女は日本語を（　　）話すことができる。', '她能夠非常流利順暢地說日文。', 'girl_smile|speech|sparkle'],
+        [22, 'ono', 12, 'ぶつぶつ', 'ぶつぶつ', 'neg', '小聲抱怨嘀咕／起小疙瘩', '擬態語（言語）', '他總是在小聲嘀咕發牢騷', '彼はいつも（　　）文句を言っている。', '他總是在小聲嘀咕發牢騷。', 'angry|megaphone|bolt'],
+        [23, 'ono', 12, 'ぐずぐず', 'ぐずぐず', 'neg', '磨磨蹭蹭、猶豫拖延', '擬態語（拖延）', '再磨磨蹭蹭的話就要遲到了', '（　　）していると、遅刻しますよ。', '再磨磨蹭蹭的話，就要遲到了哦。', 'panic|clock|sweat'],
+        [24, 'ono', 12, 'きちんと', 'きちんと', 'pos', '整整齊齊、規矩妥當', '擬態語（整潔）', '把書本整整齊齊地排列在書架上', '本を本棚に（　　）並べる。', '把書本整整齊齊地排列在書架上。', 'girl_smile|broom|sparkle'],
+        [25, 'ono', 12, 'ちゃんと', 'ちゃんと', 'pos', '好好地、確實地、規矩地', '擬態語（確實）', '出門前好好地鎖上了門', '出かける前に（　　）鍵をかけた。', '出門前好好地鎖上了門。', 'smile|door|sparkle'],
 
-        [26, 'ono', 13, 'ぎりぎり', 'ぎりぎり', 'neg', '勉強趕上、差一點點極限', '擬態語（時間）', '在最後一刻勉強趕上末班車', '終電に（　　）間に合った。', '在最後一刻勉強趕上了末班車。', 'run|train|sweat'],
-        [27, 'ono', 13, 'ぼんやり', 'ぼんやり', 'neg', '發呆恍神／輪廓模糊', '擬態語（狀態）', '因為很睏腦袋昏昏沉沉在發呆', '眠くて頭が（　　）している。', '因為很睏，腦袋昏昏沉沉在發呆。', 'sleepy|desk|zzz'],
-        [28, 'ono', 13, 'うろうろ', 'うろうろ', 'neg', '徘徊打轉、不知所措地走來走去', '擬態語（動作）', '迷了路在車站前面徘徊打轉', '道に迷って駅の前を（　　）した。', '迷了路，在車站前面徘徊打轉。', 'think|map|question'],
-        [29, 'ono', 13, 'ばたばた', 'ばたばた', 'neg', '忙得團團轉、手忙腳亂', '擬態語（狀態）', '早上沒時間總是忙得團團轉', '朝は時間がなくていつも（　　）している。', '早上沒時間，總是忙得團團轉。', 'run|clock|sweat'],
-        [30, 'ono', 13, 'くたくた', 'くたくた', 'neg', '精疲力竭、衣服軟爛', '擬態語（體力）', '幫忙搬家累得精疲力竭', '引っ越しの手伝いで（　　）になった。', '幫忙搬家累得精疲力竭。', 'tired|box|sweat'],
+        [26, 'ono', 13, 'さっと', 'さっと', 'pos', '迅速俐落地、一下子', '擬態語（迅速）', '吃完飯後迅速俐落地收拾好碗碟', '食事のあと、（　　）皿を片付けた。', '吃完飯後，迅速俐落地收拾好碗碟。', 'run|broom|sparkle'],
+        [27, 'ono', 13, 'ぱっと', 'ぱっと', 'pos', '一下子亮起／突然綻放', '擬態語（瞬間）', '煙火在夜空中一下子綻放開來', '夜空に花火が（　　）開いた。', '煙火在夜空中一下子綻放開來。', 'cheer|stars|sparkle'],
+        [28, 'ono', 13, 'ずらり', 'ずらり', 'pos', '成排整齊排列、一字排開', '擬態語（排列）', '書店裡一字排開擺滿了新書', '本屋に新しい本が（　　）と並んでいる。', '書店裡一字排開擺滿了新書。', 'smile|book|sparkle'],
+        [29, 'ono', 13, 'ぎゅうぎゅう', 'ぎゅうぎゅう', 'neg', '擠得水洩不通、塞得緊緊', '擬態語（擁擠）', '早上的滿員電車擠得水洩不通', '朝の電車は（　　）に混んでいる。', '早上的電車擠得水洩不通。', 'panic|train|sweat'],
+        [30, 'ono', 13, 'ふわふわ', 'ふわふわ', 'pos', '鬆軟輕飄飄', '擬態語（觸覺）', '剛出爐的麵包鬆鬆軟軟', 'このパンは焼きたてで（　　）だ。', '這個麵包剛出爐，鬆鬆軟軟的。', 'smile|bread|steam'],
 
-        [31, 'ono', 14, 'ずきずき', 'ずきずき', 'neg', '一陣陣抽痛（牙痛/頭痛）', '擬態語（痛覺）', '蛀牙一陣一陣地抽痛', '虫歯が（　　）痛む。', '蛀牙一陣一陣地抽痛。', 'sick|tooth|bolt'],
-        [32, 'ono', 14, 'ひりひり', 'ひりひり', 'neg', '火辣辣刺痛（曬傷/吃太辣）', '擬態語（痛覺）', '吃了太多辣的舌頭火辣辣地痛', '辛いものを食べすぎて舌が（　　）する。', '吃了太多辣的東西，舌頭火辣辣地痛。', 'panic|chili|bolt'],
-        [33, 'ono', 14, 'むかむか', 'むかむか', 'neg', '作嘔反胃／怒火中燒', '擬態語（不適）', '暈船了胸口悶悶作嘔', '船に酔って胸が（　　）する。', '暈船了，胸口悶悶作嘔。', 'sick|ship|sweat'],
-        [34, 'ono', 14, 'くらくら', 'くらくら', 'neg', '頭暈目眩、天旋地轉', '擬態語（不適）', '一站起來突然頭暈目眩', '立ち上がったら急に頭が（　　）した。', '一站起來突然頭暈目眩。', 'dizzy|stars|bolt'],
-        [35, 'ono', 14, 'ぞくぞく', 'ぞくぞく', 'neg', '發冷打寒顫（感冒前兆）', '擬態語（體感）', '感冒了身體一陣陣發冷打寒顫', '風邪をひいたのか、体が（　　）する。', '是不是感冒了，身體一陣陣發冷打寒顫。', 'sick|thermo|sweat'],
-        [36, 'ono', 14, 'ぶつぶつ', 'ぶつぶつ', 'neg', '小聲抱怨嘀咕／起小疙瘩', '擬態語（言語）', '他總是在小聲嘀咕發牢騷', '彼はいつも（　　）文句を言っている。', '他總是在小聲嘀咕發牢騷。', 'angry|megaphone|bolt'],
-        [37, 'ono', 14, 'ぎっしり', 'ぎっしり', 'pos', '塞得滿滿的、密密麻麻', '擬態語（密度）', '記事本裡密密麻麻排滿行程', 'スケジュール帳に予定が（　　）詰まっている。', '記事本裡密密麻麻排滿了行程。', 'study|calendar|sparkle'],
-        [38, 'ono', 14, 'こっそり', 'こっそり', 'neg', '偷偷地、悄悄地不讓人發現', '擬態語（動作）', '為了不被發現偷偷走出了房間', '誰にも見つからないように（　　）部屋を出た。', '為了不被任何人發現，偷偷地走出了房間。', 'sneak|door|sweat'],
+        [31, 'ono', 14, 'もちもち', 'もちもち', 'pos', '煙韌彈牙、有嚼勁', '擬態語（口感）', '這碗烏冬麵口感煙韌彈牙', 'このうどんは（　　）していて美味しい。', '這碗烏冬麵口感煙韌彈牙很好吃。', 'eat|noodle|steam'],
+        [32, 'ono', 14, 'さらさら', 'さらさら', 'pos', '清爽不黏膩／流水潺潺', '擬態語（觸感）', '洗完頭後頭髮變得柔順清爽', 'シャンプーをして髪が（　　）になった。', '洗完頭後，頭髮變得柔順清爽。', 'girl_smile|shower|sparkle'],
+        [33, 'ono', 14, 'べたべた', 'べたべた', 'neg', '黏糊糊、渾身黏膩', '擬態語（觸感）', '流了很多汗身體黏糊糊的不舒服', 'たくさん汗をかいて体が（　　）する。', '流了很多汗，身體黏糊糊的。', 'sick|thermo|sweat'],
+        [34, 'ono', 14, 'ぴかぴか', 'ぴかぴか', 'pos', '嶄新發亮、擦得光亮', '擬態語（視覺）', '把鞋子擦得亮晶晶的', '靴を磨いて（　　）にした。', '把鞋子擦得亮晶晶的。', 'smile|shoes|sparkle'],
+        [35, 'ono', 14, 'ぼろぼろ', 'ぼろぼろ', 'neg', '破破爛爛、身心俱疲', '擬態語（破損）', '這雙鞋子穿太久已經破破爛爛了', 'この靴は長く履いて（　　）になった。', '這雙鞋子穿太久，已經破破爛爛了。', 'sad|shoes|sweat'],
+        [36, 'ono', 14, 'くたくた', 'くたくた', 'neg', '精疲力竭、累垮', '擬態語（體力）', '幫忙搬家累得精疲力竭', '引っ越しの手伝いで（　　）になった。', '幫忙搬家累得精疲力竭。', 'tired|box|sweat'],
+        [37, 'ono', 14, 'へろへろ', 'へろへろ', 'neg', '筋疲力盡、搖搖晃晃沒力氣', '擬態語（體力）', '跑完馬拉松累得搖搖晃晃沒力氣', 'マラソンを走って（　　）になった。', '跑完馬拉松，累得搖搖晃晃沒力氣。', 'dizzy|trophy|sweat'],
+        [38, 'ono', 14, 'がっかり', 'がっかり', 'neg', '失望沮喪、垂頭喪氣', '擬態語（情緒）', '輸了比賽感到很失望沮喪', '試合に負けて（　　）した。', '輸了比賽感到很失望沮喪。', 'sad|trophy|sweat'],
 
-        // --- 文法 47 項（含第 8-14 課核心文法 + 圖2 第 11 課 12 個路牌文法） ---
+        // --- 47 條文法 (gram：35 條核心 + 12 條第 11 課路牌文法) ---
         [101, 'gram', 8, '〜おかげで', 'おかげで', 'pos', '多虧了〜、託〜的福（好結果）', 'V普通/Nの + おかげで', '多虧了老師順利通過了考試', '先生のおかげで、試験に合格（　　）。', '多虧了老師，順利通過了考試。', 'cheer|exam100|sparkle'],
         [102, 'gram', 8, '〜せいで', 'せいで', 'neg', '都怪〜、因為〜的緣故（壞結果）', 'V普通/Nの + せいで', '都怪電車誤點結果開會遲到了', '電車の遅延の（　　）、会議に遅刻した。', '都怪電車誤點，結果開會遲到了。', 'bow|train|sweat'],
         [103, 'gram', 8, '〜に違いない', 'にちがいない', 'pos', '一定〜、肯定〜（高度確信推測）', '普通形 + に違いない', '包包裡沒有一定是忘在家裡了', 'カバンにないから、家に忘れた（　　）。', '包包裡沒有，一定是忘在家裡了。', 'think|key|question'],
@@ -843,7 +845,7 @@
         [114, 'gram', 10, '〜に越したことはない', 'にこしたことはない', 'pos', '最好〜、沒有比〜更好的了', 'Vる/ない/N + に越したことはない', '健康最重要最好不要太勉強自己', '健康が一番だから、無理をしない（　　）。', '健康最重要，最好不要太勉強自己。', 'cheer|hearticon|sparkle'],
         [115, 'gram', 10, '〜てたまらない', 'てたまらない', 'neg', '〜得不得了、〜得受不了（強烈感覺）', 'Vて/Aくて + たまらない', '想見家人想得不得了', '家族に会いたくて（　　）。', '想見家人想得不得了。', 'sad|photo|heart'],
 
-        // 第 11 課 17 項（包含圖2 全部 12 個路牌文法）
+        // 第 11 課 17 條（5 條基礎 + 12 條路牌文法）
         [116, 'gram', 11, '〜ことになっている', 'ことになっている', 'pos', '規定〜、約定俗成〜', 'Vる/ない + ことになっている', '這間學校規定不可以在走廊奔跑', 'この学校では廊下を走らない（　　）。', '這間學校規定不可以在走廊奔跑。', 'stop|school|bolt'],
         [117, 'gram', 11, '〜ことにしている', 'ことにしている', 'pos', '決定養成〜習慣（個人意志）', 'Vる/ない + ことにしている', '為了健康決定每天早上跑30分鐘', '健康のために、毎朝30分走る（　　）。', '為了健康，我決定每天早上跑30分鐘。', 'run|shoes|sweat'],
         [118, 'gram', 11, '〜っぱなし', 'っぱなし', 'neg', '一直放著不管〜（維持不當狀態）', 'Vます(去ます) + っぱなし', '出門時把冷氣一直開著忘了關', '出かけた時、エアコンをつけ（　　）にしてしまった。', '出門的時候，把冷氣一直開著忘了關。', 'panic|aircon|sweat'],
@@ -880,7 +882,7 @@
         [134, 'gram', 14, '〜難い', 'がたい', 'neg', '難以〜、很難〜（心理上不易做到）', 'Vます(去ます) + 難い（がたい）', '他竟然做出那種事真是難以置信', '彼がそんなことをしたとは信じ（　　）。', '他竟然做出那種事，真是難以置信。', 'panic|questionmark|bolt'],
         [135, 'gram', 14, '〜次第だ', 'しだいだ', 'pos', '一〜就立刻〜（緊接著行動）', 'Vます(去ます) + 次第だ', '一抵達機場就會馬上打電話給你', '空港に到着し（　　）、すぐに電話します。', '一抵達機場，就會馬上打電話給你。', 'smile|plane|sparkle'],
 
-        // --- 單詞 42 項（全數具備清晰漢字與純平假名讀音對照 + 例句專屬場景） ---
+        // --- 42 個單詞 (vocab) ---
         [201, 'vocab', 8, '予約する', 'よやくする', 'pos', '預約、預訂（動詞）', 'グループ3動詞', '因為是人氣餐廳所以事先預約了座位', '人気のお店なので、事前に席を（　　）。', '因為是人氣餐廳，所以事先預約了座位。', 'girl_smile|phone|sparkle'],
         [202, 'vocab', 8, '確認する', 'かくにんする', 'pos', '確認、核對（動詞）', 'グループ3動詞', '出發之前再一次確認護照', '出発する前に、パスポートをもう一度（　　）。', '出發之前，再一次確認護照。', 'smile|passport|sparkle'],
         [203, 'vocab', 8, '出発する', 'しゅっぱつする', 'pos', '出發、啟程（動詞）', 'グループ3動詞', '預定早上8點從飯店出發', '朝8時にホテルを（　　）予定です。', '預定早上8點從飯店出發。', 'walk|suitcase|sparkle'],
@@ -938,6 +940,82 @@
         return /[\u4E00-\u9FFF]/.test(str || '');
       }
 
+      // ==================== 算法式日文假名轉羅馬字（精煉零截斷版本） ====================
+      var ROM_PAIRS = [
+        ['きゃ','kya'],['きゅ','kyu'],['きょ','kyo'],['ぎゃ','gya'],['ぎゅ','gyu'],['ぎょ','gyo'],
+        ['しゃ','sha'],['しゅ','shu'],['しょ','sho'],['じゃ','ja'],['じゅ','ju'],['じょ','jo'],
+        ['ちゃ','cha'],['ちゅ','chu'],['ちょ','cho'],['ぢゃ','ja'],['ぢゅ','ju'],['ぢょ','jo'],
+        ['にゃ','nya'],['にゅ','nyu'],['にょ','nyo'],['ひゃ','hya'],['ひゅ','hyu'],['ひょ','hyo'],
+        ['びゃ','bya'],['びゅ','byu'],['びょ','byo'],['ぴゃ','pya'],['ぴゅ','pyu'],['ぴょ','pyo'],
+        ['みゃ','mya'],['みゅ','myu'],['みょ','myo'],['りゃ','rya'],['りゅ','ryu'],['りょ','ryo'],
+        ['ふぁ','fa'],['ふぃ','fi'],['ふぇ','fe'],['ふぉ','fo'],['てぃ','ti'],['でぃ','di'],
+        ['うぃ','wi'],['うぇ','we'],['うぉ','wo'],['しぇ','she'],['じぇ','je'],['ちぇ','che'],
+        ['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],
+        ['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],
+        ['が','ga'],['ぎ','gi'],['ぐ','gu'],['げ','ge'],['ご','go'],
+        ['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],
+        ['ざ','za'],['じ','ji'],['ず','zu'],['ぜ','ze'],['ぞ','zo'],
+        ['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],
+        ['だ','da'],['ぢ','ji'],['づ','zu'],['で','de'],['ど','do'],
+        ['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],
+        ['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],
+        ['ば','ba'],['び','bi'],['ぶ','bu'],['べ','be'],['ぼ','bo'],
+        ['ぱ','pa'],['ぴ','pi'],['ぷ','pu'],['ぺ','pe'],['ぽ','po'],
+        ['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],
+        ['や','ya'],['ゆ','yu'],['よ','yo'],
+        ['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],
+        ['わ','wa'],['を','o'],['ん','n'],
+        ['ぁ','a'],['ぃ','i'],['ぅ','u'],['ぇ','e'],['ぉ','o'],['ゃ','ya'],['ゅ','yu'],['ょ','yo']
+      ];
+      var ROM_MAP = {};
+      for (var ri = 0; ri < ROM_PAIRS.length; ri++) {
+        ROM_MAP[ROM_PAIRS[ri][0]] = ROM_PAIRS[ri][1];
+      }
+
+      function kanaToRomajiVariants(kanaStr) {
+        var hira = String(kanaStr || '').replace(/[\u30A1-\u30F6]/g, function (ch) {
+          return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+        }).replace(/[^ぁ-んー]/g, '');
+
+        var out = '';
+        var i = 0;
+        while (i < hira.length) {
+          var ch = hira[i];
+          if (ch === 'っ') {
+            var nextRom = ROM_MAP[hira.slice(i + 1, i + 3)] || ROM_MAP[hira[i + 1]] || '';
+            if (nextRom && /^[a-z]/.test(nextRom)) out += nextRom[0];
+            i++;
+            continue;
+          }
+          if (ch === 'ー') {
+            var lv = out.match(/[aeiou]$/);
+            if (lv) out += lv[0];
+            i++;
+            continue;
+          }
+          var p2 = hira.slice(i, i + 2);
+          if (ROM_MAP[p2]) {
+            out += ROM_MAP[p2];
+            i += 2;
+            continue;
+          }
+          if (ROM_MAP[ch]) out += ROM_MAP[ch];
+          i++;
+        }
+
+        var kunrei = out
+          .replace(/shi/g, 'si')
+          .replace(/chi/g, 'ti')
+          .replace(/tsu/g, 'tu')
+          .replace(/fu/g, 'hu')
+          .replace(/ja/g, 'zya')
+          .replace(/ju/g, 'zyu')
+          .replace(/jo/g, 'zyo')
+          .replace(/ji/g, 'zi');
+        var altLong = out.replace(/ou/g, 'o').replace(/uu/g, 'u').replace(/ei/g, 'e');
+        return out + ' ' + kunrei + ' ' + altLong;
+      }
+
       var DB = RAW_DB.map(function (r) {
         var jp = r[3];
         var cleanJp = jp.replace(/^〜|^～/, '');
@@ -949,6 +1027,7 @@
           jp: jp,
           cleanJp: cleanJp,
           kana: kana,
+          romaji: kanaToRomajiVariants(kana),
           hasKanji: hasKanjiChar(cleanJp),
           tone: r[5],
           zh: r[6],
@@ -961,7 +1040,7 @@
         };
       });
 
-      // ==================== 3. 例句情境專屬組合式動畫引擎（Pose × Prop × FX） ====================
+      // ==================== 3. 例句情境專屬組合式動畫引擎 ====================
       function renderChibiPose(pose) {
         var isGirl = (pose === 'girl_smile');
         var hatFill = isGirl ? '#FB923C' : '#FACC15';
@@ -1026,7 +1105,6 @@
           face = '<circle cx="26" cy="36" r="1.6" fill="#2C1E16"/><circle cx="34" cy="36" r="1.6" fill="#2C1E16"/>' +
                  '<path d="M27 41 Q30 43 33 41" fill="none" stroke="#2C1E16" stroke-width="1.8" stroke-linecap="round"/>';
         } else {
-          // smile / girl_smile / relax
           face = '<circle cx="25" cy="36" r="1.6" fill="#2C1E16"/><circle cx="33" cy="36" r="1.6" fill="#2C1E16"/>' +
                  '<path d="M26 41 Q29 44 32 41" fill="none" stroke="#2C1E16" stroke-width="2" stroke-linecap="round"/>';
           arm = '<path class="fx-wave" d="M38 50 L45 41" stroke="#2C1E16" stroke-width="2.4" stroke-linecap="round"/>';
@@ -1161,7 +1239,6 @@
             '<rect x="53" y="57" width="16" height="4" rx="1.5" fill="#78350F" stroke="#2C1E16" stroke-width="1.8"/>' +
           '</g>';
         }
-        // 預設閃亮星星／愛心
         return '<g class="fx-pulse">' +
           '<polygon points="61,35 64,43 72,43 66,48 68,56 61,51 54,56 56,48 50,43 58,43" fill="#FACC15" stroke="#2C1E16" stroke-width="2"/>' +
         '</g>';
@@ -1192,15 +1269,11 @@
       function getMascotSVG(sceneCode, sizePx) {
         var sz = sizePx || 88;
         var parts = String(sceneCode || 'smile|sparkle|sparkle').split('|');
-        var pose = parts[0] || 'smile';
-        var prop = parts[1] || 'sparkle';
-        var fx = parts[2] || 'sparkle';
-
         return '<svg viewBox="0 0 86 86" width="' + sz + '" height="' + sz + '" aria-hidden="true">' +
           '<circle cx="43" cy="43" r="37" fill="#FFFDF5" stroke="#DC2626" stroke-width="6.5"/>' +
-          renderChibiPose(pose) +
-          renderSceneProp(prop) +
-          renderSceneFx(fx) +
+          renderChibiPose(parts[0] || 'smile') +
+          renderSceneProp(parts[1] || 'sparkle') +
+          renderSceneFx(parts[2] || 'sparkle') +
         '</svg>';
       }
 
@@ -1248,7 +1321,7 @@
       var state = {
         tab: 'drive3',
         activeDrawer: null,
-        cats: ['ono'],
+        cats: ['ono', 'gram'],
         vocabMode: SafeStore.get('jp814_vmode') || 'mix',
         lessons: ALL_LESSONS.slice(),
         qcount: parseInt(SafeStore.get('jp814_qcount') || '10', 10),
@@ -1258,6 +1331,7 @@
         deckTone: 'all',
         deckFavOnly: false,
         deckSearch: '',
+        deckPage: 1,
         missedIds: [],
         favIds: []
       };
@@ -1662,7 +1736,7 @@
         if (sq) sq.textContent = headTxt + ' ｜ ' + totalTxt;
       }
 
-      // ==================== 5. 聲音與 TTS 嚴格靜音控制 ====================
+      // ==================== 5. 聲音與日語發音控制 ====================
       var audioCtx = null;
       var muteBannerTimer = null;
 
@@ -1751,7 +1825,7 @@
         } catch (e) {}
       }
 
-      // ==================== 6. 畫布繪圖輔助（相容舊版 iOS WebView） ====================
+      // ==================== 6. 畫布繪圖輔助 ====================
       function roundRectPath(ctx, x, y, w, h, r) {
         var rad = Math.min(r, w / 2, h / 2);
         ctx.beginPath();
@@ -2010,7 +2084,7 @@
             d3WFav.setAttribute('data-long', '1');
             styleFavBtn(d3WFav, isFav(target.id));
           }
-          document.getElementById('d3NextBtn').textContent = gameOver ? '➡️ 睇最終成績' : '➡️ 繼續下一題';
+          document.getElementById('d3NextBtn').textContent = gameOver ? '睇最終成績 ▶' : '繼續前進 ▶';
           document.getElementById('d3WrongMask').classList.remove('hidden');
         }
       }
@@ -2483,7 +2557,7 @@
             d2WFav.setAttribute('data-long', '1');
             styleFavBtn(d2WFav, isFav(target.id));
           }
-          document.getElementById('d2NextBtn').textContent = gameOver ? '➡️ 睇最終成績' : '➡️ 繼續下一題';
+          document.getElementById('d2NextBtn').textContent = gameOver ? '睇最終成績 ▶' : '繼續前進 ▶';
           document.getElementById('d2WrongMask').classList.remove('hidden');
         }
       }
@@ -2584,7 +2658,7 @@
         drawCar(d2Ctx, d2.carX, carY, sh);
       }
 
-      // ==================== 10. 模式 4：模擬小測（預設隱藏提示，交卷先出答案） ====================
+      // ==================== 10. 模式 4：模擬小測（提示預設隱藏，交卷後公佈答案） ====================
       var quiz = {
         queue: [],
         idx: 0
@@ -2705,28 +2779,33 @@
                 (isOk ? '✅ 第 ' + (idx + 1) + ' 題・答對' : '❌ 第 ' + (idx + 1) + ' 題・答錯') +
                 (q.usedHint ? ' <span style="background:#FEF3C7;color:#92400E;padding:1px 6px;border-radius:6px;border:1px solid #2C1E16;font-size:10px;">💡 曾睇提示</span>' : '') +
               '</span>' +
-              '<div style="display:flex;gap:5px;">' +
+              '<div style="display:flex;align-items:center;gap:5px;">' +
                 '<button type="button" data-act="toggle-fav" data-id="' + q.item.id + '" class="btn btn-xs' + (faved ? ' btn-yellow' : '') + '">' + (faved ? '🌟 已收藏' : '☆ 收藏') + '</button>' +
-                '<button type="button" data-act="speak" data-val="' + q.item.kana + '" class="btn btn-xs btn-yellow">🔈 讀音</button>' +
+                '<button type="button" data-act="speak" data-val="' + q.item.fullExJp + '" class="btn btn-xs btn-yellow">🔈 聽發音</button>' +
               '</div>' +
             '</div>' +
-            '<div style="font-size:13px;font-weight:900;">題目：' + q.prompt + '</div>' +
-            '<div style="font-size:12px;font-weight:800;color:' + (isOk ? '#065F46' : '#B91C1C') + ';">你揀咗：' + pickedText + '</div>' +
-            '<div style="font-size:12.5px;font-weight:900;color:#1E293B;">正確對照：' + formatJpKana(q.item) + '（L' + q.item.lesson + '）— ' + q.item.zh + '</div>' +
-            '<div style="font-size:11.5px;color:#475569;">例句：' + q.item.fullExJp + '</div>' +
+            '<div style="font-size:13.5px;font-weight:900;">' + q.prompt + '</div>' +
+            '<div style="font-size:12px;font-weight:700;">' +
+              '<span style="color:' + (isOk ? '#065F46' : '#B91C1C') + ';">你揀咗：<strong>' + pickedText + '</strong></span> ｜ ' +
+              '<span style="color:#065F46;">正確：<strong>' + formatJpKana(q.item) + '</strong>（' + q.item.zh + '）</span>' +
+            '</div>' +
+            '<div style="font-size:11.5px;color:#475569;padding-top:4px;border-top:1px dashed #CBD5E1;">例句：' + q.item.fullExJp + '</div>' +
           '</div>';
         }).join('');
 
-        var rate = tot > 0 ? Math.round((okCnt / tot) * 100) : 0;
-        document.getElementById('quizResStars').textContent = rate >= 90 ? '⭐⭐⭐' : rate >= 60 ? '⭐⭐' : '⭐';
+        var pct = tot > 0 ? Math.round((okCnt / tot) * 100) : 0;
+        document.getElementById('quizResStars').textContent = pct >= 90 ? '⭐⭐⭐' : pct >= 60 ? '⭐⭐' : '⭐';
         document.getElementById('quizResScore').textContent = okCnt + ' / ' + tot;
-        document.getElementById('quizResRate').textContent = rate + '%';
-        document.getElementById('quizResSummary').textContent = '共完成 ' + tot + ' 題小測（其中 ' + hintCnt + ' 題曾查看提示），所有錯題已自動收錄入錯題本！';
-        document.getElementById('quizRetryWrongBtn').classList.toggle('hidden', !hasWrong);
+        document.getElementById('quizResRate').textContent = pct + '%';
+        document.getElementById('quizResSummary').textContent = '小測完成！共 ' + tot + ' 題答對 ' + okCnt + ' 題' +
+          (hintCnt > 0 ? '（其中 ' + hintCnt + ' 題曾開啟提示）' : '（全程無睇提示！）') + '。';
         document.getElementById('quizReviewList').innerHTML = reviewHtml;
+        document.getElementById('quizRetryWrongBtn').classList.toggle('hidden', !hasWrong);
       }
 
-      // ==================== 11. 模式 5：動畫情境圖鑑（對應例句專屬組合式場景） ====================
+      // ==================== 11. 模式 5：動畫情境圖鑑（每頁 8 張＋下一頁＋羅馬字搜尋） ====================
+      var DECK_PAGE_SIZE = 8;
+
       function renderDeck() {
         var grid = document.getElementById('deckGrid');
         if (!grid) return;
@@ -2745,6 +2824,7 @@
         }
 
         var q = (state.deckSearch || '').trim().toLowerCase();
+        var qRom = q.replace(/[^a-z]/g, '');
         var filtered = getFilteredPool().filter(function (item) {
           var okTone = state.deckTone === 'all' || item.tone === state.deckTone;
           var okFav = !state.deckFavOnly || isFav(item.id);
@@ -2754,19 +2834,38 @@
             item.zh.toLowerCase().indexOf(q) !== -1 ||
             item.conn.toLowerCase().indexOf(q) !== -1 ||
             item.context.toLowerCase().indexOf(q) !== -1 ||
-            item.fullExJp.toLowerCase().indexOf(q) !== -1;
+            item.fullExJp.toLowerCase().indexOf(q) !== -1 ||
+            (qRom.length > 0 && item.romaji.indexOf(qRom) !== -1);
           return okTone && okFav && okSearch;
         });
 
-        var cntEl = document.getElementById('deckCountLabel');
-        if (cntEl) cntEl.textContent = filtered.length;
+        var totalItems = filtered.length;
+        var totalPages = Math.max(1, Math.ceil(totalItems / DECK_PAGE_SIZE));
+        if (state.deckPage > totalPages) state.deckPage = totalPages;
+        if (state.deckPage < 1) state.deckPage = 1;
 
-        if (filtered.length === 0) {
+        var pager = document.getElementById('deckPager');
+        var prevBtn = document.getElementById('deckPrevBtn');
+        var nextBtn = document.getElementById('deckNextBtn');
+        var pageInfo = document.getElementById('deckPageInfo');
+
+        if (pager) pager.classList.toggle('hidden', totalItems === 0);
+        if (pageInfo) pageInfo.textContent = '第 ' + state.deckPage + ' / ' + totalPages + ' 頁（共 ' + totalItems + ' 項）';
+        if (prevBtn) prevBtn.disabled = state.deckPage <= 1;
+        if (nextBtn) {
+          nextBtn.disabled = state.deckPage >= totalPages;
+          nextBtn.textContent = '下一頁 ▶';
+        }
+
+        if (totalItems === 0) {
           grid.innerHTML = '<div class="board panel-pad" style="grid-column: 1 / -1; text-align: center; font-weight: 900; color: #64748B;">搵唔到符合條件嘅項目，試下清除搜尋、取消收藏篩選或勾選更多學習內容／課數！</div>';
           return;
         }
 
-        grid.innerHTML = filtered.map(function (item) {
+        var startIdx = (state.deckPage - 1) * DECK_PAGE_SIZE;
+        var pageItems = filtered.slice(startIdx, startIdx + DECK_PAGE_SIZE);
+
+        grid.innerHTML = pageItems.map(function (item) {
           var isPos = item.tone === 'pos';
           var faved = isFav(item.id);
           var faceCls = isPos ? 'face-pos' : 'face-neg';
@@ -2884,7 +2983,10 @@
       function switchTab(newTab) {
         beep('tap');
         state.tab = newTab;
-        if (newTab === 'deck' && state.activeDrawer === 'practice') state.activeDrawer = null;
+        if (newTab === 'deck') {
+          state.deckPage = 1;
+          if (state.activeDrawer === 'practice') state.activeDrawer = null;
+        }
         ['drive3', 'fill', 'drive2', 'quiz', 'deck'].forEach(function (t) {
           var sec = document.getElementById('sec-' + t);
           var nav = document.getElementById('nav-' + t);
@@ -2930,7 +3032,7 @@
         }
       }
 
-      // ==================== 13. 單一全域事件委派（確保所有按鈕 100% 響應） ====================
+      // ==================== 13. 單一全域事件委派 ====================
       document.addEventListener('click', function (e) {
         var el = e.target.closest('[data-act]');
         if (!el) return;
@@ -2994,7 +3096,7 @@
           beep('tap');
           saveCats();
           renderTopControls();
-          if (state.tab === 'deck') renderDeck();
+          if (state.tab === 'deck') { state.deckPage = 1; renderDeck(); }
           else resetCurrentTab();
           return;
         }
@@ -3004,7 +3106,7 @@
           state.cats = ALL_CATS.slice();
           saveCats();
           renderTopControls();
-          if (state.tab === 'deck') renderDeck();
+          if (state.tab === 'deck') { state.deckPage = 1; renderDeck(); }
           else resetCurrentTab();
           return;
         }
@@ -3034,7 +3136,7 @@
           beep('tap');
           saveLessons();
           renderTopControls();
-          if (state.tab === 'deck') renderDeck();
+          if (state.tab === 'deck') { state.deckPage = 1; renderDeck(); }
           else resetCurrentTab();
           return;
         }
@@ -3044,7 +3146,7 @@
           state.lessons = ALL_LESSONS.slice();
           saveLessons();
           renderTopControls();
-          if (state.tab === 'deck') renderDeck();
+          if (state.tab === 'deck') { state.deckPage = 1; renderDeck(); }
           else resetCurrentTab();
           return;
         }
@@ -3297,20 +3399,40 @@
         }
 
         if (act === 'quiznext') {
-          if (quiz.idx < quiz.queue.length - 1) { beep('tap'); quiz.idx++; renderQuizQuestion(); }
+          beep('tap');
+          if (quiz.idx < quiz.queue.length - 1) { quiz.idx++; renderQuizQuestion(); }
           else finishQuiz();
           return;
         }
 
-        if (act === 'decktone') { beep('tap'); state.deckTone = val; renderDeck(); return; }
-        if (act === 'deckfav') { beep('tap'); state.deckFavOnly = !state.deckFavOnly; renderDeck(); return; }
+        if (act === 'decktone') { beep('tap'); state.deckTone = val; state.deckPage = 1; renderDeck(); return; }
+        if (act === 'deckfav') { beep('tap'); state.deckFavOnly = !state.deckFavOnly; state.deckPage = 1; renderDeck(); return; }
         if (act === 'clearsearch') {
           beep('tap');
           state.deckSearch = '';
           state.deckFavOnly = false;
+          state.deckPage = 1;
           var sInp = document.getElementById('deckSearchInput');
           if (sInp) sInp.value = '';
           renderDeck();
+          return;
+        }
+        if (act === 'deckprev') {
+          if (state.deckPage > 1) {
+            beep('tap');
+            state.deckPage--;
+            renderDeck();
+            var secD1 = document.getElementById('sec-deck');
+            if (secD1 && secD1.scrollIntoView) secD1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+        if (act === 'decknext') {
+          beep('tap');
+          state.deckPage++;
+          renderDeck();
+          var secD2 = document.getElementById('sec-deck');
+          if (secD2 && secD2.scrollIntoView) secD2.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
       });
@@ -3335,6 +3457,7 @@
       if (searchEl) {
         searchEl.addEventListener('input', function () {
           state.deckSearch = searchEl.value;
+          state.deckPage = 1;
           renderDeck();
         });
       }
